@@ -1,28 +1,40 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 function NavBar() {
-  const linkClass = ({ isActive }) =>
-    isActive ? "nav-link nav-link-active" : "nav-link";
+  const { items } = useCart();
+  const count = items.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <header className="navbar">
-      <div className="navbar-logo">🎬 StreamList</div>
-      <nav className="navbar-links">
-        <NavLink to="/" end className={linkClass}>
-          StreamList
-        </NavLink>
-        <NavLink to="/movies" className={linkClass}>
-          Movies
-        </NavLink>
-        <NavLink to="/cart" className={linkClass}>
-          Cart
-        </NavLink>
-        <NavLink to="/about" className={linkClass}>
-          About
-        </NavLink>
-      </nav>
-    </header>
+    <nav className="nav">
+      <div className="nav-brand">
+        <span className="nav-logo">EZTechMovie</span>
+        <span className="nav-title">StreamList</span>
+      </div>
+      <ul className="nav-links">
+        <li>
+          <NavLink to="/" end className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            My List
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/movies" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Discover
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/cart" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            Cart{count > 0 ? ` (${count})` : ""}
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/about" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
+            About
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
   );
 }
 

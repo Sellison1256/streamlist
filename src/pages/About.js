@@ -3,14 +3,18 @@ import React from "react";
 function About() {
   return (
     <section className="page">
-      <div className="page-header">
-        <h1>About StreamList</h1>
-        <p className="page-subtitle">A prototype web application created for EZTechMovie.</p>
-      </div>
-      <div className="card">
-        <p>StreamList is designed to help users quickly capture and organize movies they plan to stream, using a simple, cinema-inspired interface.</p>
-        <p>The project demonstrates core web development skills with React, React Router, and modern styling practices.</p>
-      </div>
+      <header className="page-header">
+        <h1 className="page-title">About StreamList</h1>
+        <p className="page-subtitle">
+          A simple way to track movies you want to watch and discover new titles.
+        </p>
+      </header>
+      <p>
+        StreamList is an EZTechMovie concept that helps movie fans capture titles quickly,
+        note where they are available, and browse popular movies from The Movie Database API.
+        The cart feature lets users explore potential subscription-style options and keep
+        track of items they have selected.
+      </p>
     </section>
   );
 }
