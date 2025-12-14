@@ -12,40 +12,59 @@ function StreamList() {
   function handleAdd(e) {
     e.preventDefault();
     const trimmedTitle = title.trim();
-    if (trimmedTitle === "") {
-      return;
-    }
-    const item = {
-      id: Date.now(),
+    if (trimmedTitle === "") return;
+
+    const newItem = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
       title: trimmedTitle,
       source: source.trim(),
-      watched: false
+      watched: false,
     };
-    const next = [item, ...items];
-    setItems(next);
-    appendEvent({ type: "ADD_ITEM", payload: { id: item.id, title: item.title, source: item.source } });
+
+    setItems((prev) => {
+      const base = Array.isArray(prev) ? prev : [];
+      return [newItem, ...base];
+    });
+
+    appendEvent({
+      type: "ADD_ITEM",
+      payload: { id: newItem.id, title: newItem.title, source: newItem.source },
+    });
+
     setTitle("");
     setSource("");
   }
 
   function handleToggleWatched(id) {
-    const next = items.map((item) =>
-      item.id === id ? { ...item, watched: !item.watched } : item
-    );
-    const changed = next.find((entry) => entry.id === id);
-    setItems(next);
-    if (changed) {
-      appendEvent({ type: "TOGGLE_WATCHED", payload: { id: changed.id, watched: changed.watched } });
-    }
+    setItems((prev) => {
+      const base = Array.isArray(prev) ? prev : [];
+      const next = base.map((item) =>
+        item.id === id ? { ...item, watched: !item.watched } : item
+      );
+      const changed = next.find((entry) => entry.id === id);
+      if (changed) {
+        appendEvent({
+          type: "TOGGLE_WATCHED",
+          payload: { id: changed.id, watched: changed.watched },
+        });
+      }
+      return next;
+    });
   }
 
   function handleRemove(id) {
-    const item = items.find((entry) => entry.id === id);
-    const next = items.filter((entry) => entry.id !== id);
-    setItems(next);
-    if (item) {
-      appendEvent({ type: "REMOVE_ITEM", payload: { id: item.id, title: item.title } });
-    }
+    setItems((prev) => {
+      const base = Array.isArray(prev) ? prev : [];
+      const item = base.find((entry) => entry.id === id);
+      const next = base.filter((entry) => entry.id !== id);
+      if (item) {
+        appendEvent({
+          type: "REMOVE_ITEM",
+          payload: { id: item.id, title: item.title },
+        });
+      }
+      return next;
+    });
   }
 
   return (
@@ -77,12 +96,15 @@ function StreamList() {
         </button>
       </form>
 
-      {items.length === 0 ? (
+      {(!Array.isArray(items) || items.length === 0) ? (
         <p className="empty-state">Your list is empty. Add a movie to get started.</p>
       ) : (
         <ul className="list">
           {items.map((item) => (
-            <li key={item.id} className={item.watched ? "list-item watched" : "list-item"}>
+            <li
+              key={item.id}
+              className={item.watched ? "list-item watched" : "list-item"}
+            >
               <div className="list-item-main">
                 <h2 className="list-item-title">{item.title}</h2>
                 {item.source && <p className="list-item-source">{item.source}</p>}

@@ -3,8 +3,9 @@ import { NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 function NavBar() {
-  const { items } = useCart();
-  const count = items.reduce((total, item) => total + item.quantity, 0);
+  const cart = useCart() || {};
+  const items = Array.isArray(cart.items) ? cart.items : [];
+  const count = items.reduce((total, item) => total + (Number(item?.quantity) || 0), 0);
 
   return (
     <nav className="nav">
