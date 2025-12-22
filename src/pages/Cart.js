@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -18,6 +19,8 @@ export default function Cart() {
           Checkout
         </button>
 =======
+=======
+>>>>>>> Stashed changes
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
@@ -156,6 +159,9 @@ export default function Cart() {
             Checkout routes you to the credit card screen where cards are stored in localStorage for this demo.
           </p>
         </aside>
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
       </div>
     </div>

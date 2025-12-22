@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
@@ -7,10 +8,15 @@ import { AuthProvider } from "./auth/AuthContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 =======
+=======
+>>>>>>> Stashed changes
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './styles/app.css';
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
