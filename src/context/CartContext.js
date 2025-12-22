@@ -1,5 +1,6 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import React, { createContext, useContext } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
 import appendEvent from "../utils/eventLogger";
@@ -72,6 +73,8 @@ export function CartProvider({ children }) {
 export function useCart() {
   return useContext(CartContext);
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
@@ -197,6 +200,9 @@ export function useCart() {
   }
   return ctx;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
