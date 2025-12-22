@@ -1,0 +1,36 @@
+.loginPage{
+  min-height: calc(100vh - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.loginCard{
+  width: 100%;
+  max-width: 520px;
+  padding: 22px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.28);
+}
+.loginCard h1{margin:0;}
+.loginSub{margin-top:8px; opacity:0.85;}
+.loginForm{margin-top:18px; display:grid; gap:12px;}
+.loginForm label{display:grid; gap:6px; font-size:14px;}
+.loginForm input{
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.06);
+  color: inherit;
+}
+.loginBtn{
+  margin-top: 6px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.10);
+  color: inherit;
+  cursor: pointer;
+}
+.loginNote{margin-top:14px; font-size:12px; opacity:0.75; line-height:1.4;}

@@ -1,60 +1,41 @@
-import React from "react";
-import { GoogleLogin } from "@react-oauth/google";
-import { jwtDecode } from "jwt-decode";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext";
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import '../styles/login.css';
 
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
 
-  const from = location.state?.from || "/";
+  const onSubmit = (e) => {
+    e.preventDefault();
+    login({ name: name.trim() || 'User', email: email.trim() || 'user@example.com', provider: 'oauth' });
+    navigate('/discover', { replace: true });
+  };
 
   return (
-    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 20 }}>
-      <div
-        style={{
-          width: "min(560px, 100%)",
-          padding: 26,
-          borderRadius: 14,
-          border: "1px solid rgba(255,255,255,0.12)",
-          background: "rgba(0,0,0,0.25)"
-        }}
-      >
-        <h1 style={{ margin: 0, fontSize: 28 }}>StreamList</h1>
-        <p style={{ marginTop: 8, opacity: 0.85, lineHeight: 1.4 }}>
-          Sign in to access your lists, cart, and checkout. If you are not signed in, the app will
-          keep you on this screen.
-        </p>
+    <div className="loginPage">
+      <div className="loginCard">
+        <h1>StreamList</h1>
+        <p className="loginSub">Sign in to access the app.</p>
 
-        <div style={{ marginTop: 18 }}>
-          <GoogleLogin
-            onSuccess={(credentialResponse) => {
-              const token = credentialResponse?.credential;
-              if (!token) return;
+        <form onSubmit={onSubmit} className="loginForm">
+          <label>
+            Name
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Sean" />
+          </label>
+          <label>
+            Email
+            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="sean@example.com" />
+          </label>
+          <button type="submit" className="loginBtn">Sign in</button>
+        </form>
 
-              const decoded = jwtDecode(token);
-
-              login({
-                name: decoded?.name || "User",
-                email: decoded?.email || "",
-                picture: decoded?.picture || "",
-                token
-              });
-
-              navigate(from, { replace: true });
-            }}
-            onError={() => {
-              alert("Login failed. Please try again.");
-            }}
-            useOneTap={false}
-          />
-        </div>
-
-        <p style={{ marginTop: 18, fontSize: 13, opacity: 0.75 }}>
-          Note: This is a course demo login flow. In a production environment, tokens would be
-          validated server-side and sessions would be managed more formally.
+        <p className="loginNote">
+          This screen is wired for an OAuth-style login flow. If your course requires a real provider
+          (Google/Auth0), keep the redirect behavior and swap the form submit for the provider callback.
         </p>
       </div>
     </div>

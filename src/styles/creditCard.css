@@ -1,0 +1,62 @@
+.ccPage{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.ccHeader h1{margin:0;}
+.ccHeader p{margin-top:6px; opacity:0.85;}
+.ccBack a{color:inherit; text-decoration: underline;}
+.ccLayout{
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  margin-top: 18px;
+}
+.ccForm{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.22);
+  padding: 18px;
+}
+.ccForm h2{margin:0 0 14px 0;}
+.ccForm label{display:block; font-size: 13px; opacity:0.9;}
+.ccForm input{
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.06);
+  color: inherit;
+}
+.ccRow{display:flex; gap:12px;}
+.ccRow label{flex:1;}
+.ccError{margin: 4px 0 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,80,80,0.4); background: rgba(255,80,80,0.12);}
+.ccSaved{margin: 4px 0 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(120,255,160,0.35); background: rgba(120,255,160,0.10);}
+.ccSaveBtn{
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.10);
+  color: inherit;
+  cursor: pointer;
+}
+.ccHint{margin-top: 10px; font-size: 12px; opacity: 0.75;}
+.ccList{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.22);
+  padding: 18px;
+}
+.ccList h2{margin:0 0 14px 0;}
+.ccEmpty{opacity:0.8;}
+.ccList ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;}
+.ccCard{padding: 12px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);}
+.ccNumber{font-size: 16px; letter-spacing: 1px;}
+.ccMeta{display:flex; justify-content:space-between; margin-top: 8px; opacity:0.85;}
+@media (max-width: 900px){
+  .ccLayout{grid-template-columns: 1fr;}
+  .ccRow{flex-direction: column;}
+}

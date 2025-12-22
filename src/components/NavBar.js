@@ -1,45 +1,33 @@
-import React from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext";
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
+import '../styles/navbar.css';
 
 export default function NavBar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  const onLogout = () => {
-    logout();
-    navigate("/login", { replace: true });
-  };
-
-  const linkStyle = ({ isActive }) => ({
-    padding: "8px 10px",
-    borderRadius: 10,
-    textDecoration: "none",
-    opacity: isActive ? 1 : 0.8,
-    border: isActive ? "1px solid rgba(255,255,255,0.18)" : "1px solid rgba(255,255,255,0.08)"
-  });
+  const { isAuthenticated, logout, user } = useAuth();
+  const { totalQty } = useCart();
 
   return (
-    <div style={{ padding: "12px 16px", borderBottom: "1px solid rgba(255,255,255,0.10)" }}>
-      <div style={{ maxWidth: 980, margin: "0 auto", display: "flex", alignItems: "center", gap: 12 }}>
-        <div style={{ fontWeight: 700 }}>StreamList</div>
-
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <NavLink to="/" style={linkStyle}>Home</NavLink>
-          <NavLink to="/movies" style={linkStyle}>Movies</NavLink>
-          <NavLink to="/cart" style={linkStyle}>Cart</NavLink>
-          <NavLink to="/about" style={linkStyle}>About</NavLink>
-        </div>
-
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ fontSize: 13, opacity: 0.85 }}>
-            {user?.email || user?.name || ""}
-          </div>
-          <button type="button" onClick={onLogout}>
-            Log out
-          </button>
-        </div>
+    <nav className="navBar">
+      <div className="navBrand">StreamList</div>
+      <div className="navLinks">
+        <NavLink to="/discover" className={({ isActive }) => (isActive ? 'navLink active' : 'navLink')}>Discover</NavLink>
+        <NavLink to="/cart" className={({ isActive }) => (isActive ? 'navLink active' : 'navLink')}>
+          Cart{totalQty ? ` (${totalQty})` : ''}
+        </NavLink>
+        <NavLink to="/cards" className={({ isActive }) => (isActive ? 'navLink active' : 'navLink')}>Cards</NavLink>
       </div>
-    </div>
+      <div className="navRight">
+        {isAuthenticated ? (
+          <>
+            <div className="navUser">{user?.name || 'User'}</div>
+            <button type="button" className="navBtn" onClick={logout}>Log out</button>
+          </>
+        ) : (
+          <NavLink to="/login" className="navLink">Login</NavLink>
+        )}
+      </div>
+    </nav>
   );
 }
